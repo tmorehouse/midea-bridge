@@ -160,7 +160,7 @@ Add a `.py` file or subpackage into [`lib/devices/`](lib/devices/README.md) usin
 - Many OEM Wi-Fi appliances use Midea Wi-Fi modules and protocols under the hood. Pair them directly inside the **Midea SmartHome** app rather than the OEM-branded app so they appear under your SmartHome account for automatic LAN key retrieval.
 
 ### DHCP IP Reservations (Recommended)
-- Because `midea_bridge.py` connects directly to each appliance'\''s cached IP address in `devices.json`, an appliance whose DHCP lease changes IP (e.g., after a router reboot) will stop responding until the next scheduled `discover_interval` scan, a manual `ON` publish to `<topic_prefix>/bridge/discover/set`, or running `update_devices.py`.
+- Because `midea_bridge.py` connects directly to each appliance's cached IP address in `devices.json`, an appliance whose DHCP lease changes IP (e.g., after a router reboot) will stop responding until the next scheduled `discover_interval` scan, a manual `ON` publish to `<topic_prefix>/bridge/discover/set`, or running `update_devices.py`.
 - Assigning static DHCP IP reservations for your Midea appliances in your router prevents IP drift (note that scheduled `discover_interval` scans and `discover/set` still refresh changed IPs for cached devices even if `[midea]` `account` and `password` are left blank).
 
 ## Disclaimer
