@@ -71,7 +71,7 @@ All settings live in `midea_bridge.config` (copied from `midea_bridge.config.exa
 
 | Option | Default | Description |
 | :--- | :--- | :--- |
-| `account` | `""` | Midea SmartHome account email (optional if `discover_interval = 0` and `-u` is passed to `update_devices.py`; required when discovering brand-new devices via `discover_interval` or `discover/set`) |
+| `account` | `""` | Midea SmartHome account email (optional if left blank - cached device IPs still refresh on `discover_interval` and `discover/set`; only required when discovering brand-new devices without cached keys) |
 | `password` | `""` | Midea SmartHome account password (optional if prompted via `update_devices.py`) |
 | `purge_days` | `365` | Days before an appliance not seen during discovery is removed from `devices.json` |
 | `discover_retries` | `3` | Number of UDP broadcast attempts when 0 supported appliances respond (`1` = no retries) |
@@ -158,6 +158,10 @@ Add a `.py` file or subpackage into [`lib/devices/`](lib/devices/README.md) usin
 
 ### Adding OEM Brands (MrCool, Danby, Frigidaire, Toshiba, Comfee, Carrier)
 - Many OEM Wi-Fi appliances use Midea Wi-Fi modules and protocols under the hood. Pair them directly inside the **Midea SmartHome** app rather than the OEM-branded app so they appear under your SmartHome account for automatic LAN key retrieval.
+
+### DHCP IP Reservations (Recommended)
+- Because `midea_bridge.py` connects directly to each appliance'\''s cached IP address in `devices.json`, an appliance whose DHCP lease changes IP (e.g., after a router reboot) will stop responding until the next scheduled `discover_interval` scan, a manual `ON` publish to `<topic_prefix>/bridge/discover/set`, or running `update_devices.py`.
+- Assigning static DHCP IP reservations for your Midea appliances in your router prevents IP drift (note that scheduled `discover_interval` scans and `discover/set` still refresh changed IPs for cached devices even if `[midea]` `account` and `password` are left blank).
 
 ## Disclaimer
 This is an independent, community-developed project and is **not affiliated with, endorsed by, sponsored by, or associated with Midea Group** or any of its subsidiaries or OEM brands (including MrCool, Danby, Frigidaire, Toshiba, Comfee, or Carrier). All product and brand names are trademarks of their respective owners.
