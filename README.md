@@ -71,7 +71,7 @@ All settings live in `midea_bridge.config` (copied from `midea_bridge.config.exa
 
 | Option | Default | Description |
 | :--- | :--- | :--- |
-| `account` | `""` | Midea SmartHome account email (optional if `discover_interval = 0` and `-u` is passed to `update_devices.py`) |
+| `account` | `""` | Midea SmartHome account email (optional if `discover_interval = 0` and `-u` is passed to `update_devices.py`; required when discovering brand-new devices via `discover_interval` or `discover/set`) |
 | `password` | `""` | Midea SmartHome account password (optional if prompted via `update_devices.py`) |
 | `purge_days` | `365` | Days before an appliance not seen during discovery is removed from `devices.json` |
 | `discover_retries` | `3` | Number of UDP broadcast attempts when 0 supported appliances respond (`1` = no retries) |
@@ -109,7 +109,7 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
   ```json
   {
     "status": "online",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "discover": "OFF",
     "capabilities": {
       "ac": true,
