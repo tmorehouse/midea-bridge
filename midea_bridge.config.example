@@ -6,9 +6,10 @@ password = mqtt_password
 topic_prefix = midea
 
 [midea]
-# Midea SmartHome app account credentials (used only when discovering brand-new appliances)
-account = your_email@example.com
-password = your_smarthome_password
+# Optional: Midea SmartHome app account credentials (used only when discovering brand-new appliances).
+# Leave blank if discover_interval = 0 and you prefer passing -u / -p to update_devices.py.
+account = 
+password = 
 # Days before an unseen device is purged from devices.json
 purge_days = 365
 # UDP LAN discovery retry count and initial backoff delay (seconds)

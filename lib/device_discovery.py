@@ -75,6 +75,9 @@ async def run_sync(account, password, existing_units, retries=3, retry_delay=5):
     if not needs_cloud:
         return supported, names_by_id, keys_by_id
 
+    if not midea_account or not midea_password:
+        raise RuntimeError("Midea SmartHome account and password are required to fetch keys for new appliances.")
+
     async with aiohttp.ClientSession() as session:
         cloud = get_midea_cloud(
             cloud_name="SmartHome",
@@ -103,11 +106,11 @@ async def run_sync(account, password, existing_units, retries=3, retry_delay=5):
     return supported, names_by_id, keys_by_id
 
 
-async def async_sync_devices(config_path=DEFAULT_CONFIG_FILE):
+async def async_sync_devices(config_path=DEFAULT_CONFIG_FILE, account=None, password=None):
     config = load_config(config_path)
 
-    midea_account = config.get("midea", "account")
-    midea_password = config.get("midea", "password")
+    midea_account = account if account is not None else config.get("midea", "account", fallback="")
+    midea_password = password if password is not None else config.get("midea", "password", fallback="")
     purge_days = config.getint("midea", "purge_days", fallback=365)
     discover_retries = config.getint("midea", "discover_retries", fallback=3)
     discover_retry_delay = config.getint("midea", "discover_retry_delay", fallback=5)
@@ -186,5 +189,5 @@ async def async_sync_devices(config_path=DEFAULT_CONFIG_FILE):
     return False
 
 
-def sync_devices(config_path=DEFAULT_CONFIG_FILE):
-    return asyncio.run(async_sync_devices(config_path))
+def sync_devices(config_path=DEFAULT_CONFIG_FILE, account=None, password=None):
+    return asyncio.run(async_sync_devices(config_path, account=account, password=password))

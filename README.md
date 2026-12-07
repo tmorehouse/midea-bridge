@@ -71,8 +71,8 @@ All settings live in `midea_bridge.config` (copied from `midea_bridge.config.exa
 
 | Option | Default | Description |
 | :--- | :--- | :--- |
-| `account` | *(required)* | Midea SmartHome account email (used only when discovering new devices without cached keys) |
-| `password` | *(required)* | Midea SmartHome account password |
+| `account` | `""` | Midea SmartHome account email (optional if `discover_interval = 0` and `-u` is passed to `update_devices.py`) |
+| `password` | `""` | Midea SmartHome account password (optional if prompted via `update_devices.py`) |
 | `purge_days` | `365` | Days before an appliance not seen during discovery is removed from `devices.json` |
 | `discover_retries` | `3` | Number of UDP broadcast attempts when 0 supported appliances respond (`1` = no retries) |
 | `discover_retry_delay` | `5` | Initial retry delay in seconds (minimum `2`), doubling on each retry |
@@ -89,7 +89,14 @@ All settings live in `midea_bridge.config` (copied from `midea_bridge.config.exa
 **Duration format:** `poll_interval`, `heartbeat_interval`, and `discover_interval` accept plain integers as **seconds** (e.g., `30`, `900`) or an integer followed by a unit suffix: `s` (seconds), `m` (minutes), `h` (hours), `d` (days), or `w` (weeks).
 
 ## CLI Usage
-Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`):
+
+Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`), and `update_devices.py` also accepts `-u` / `--user` and `-p` / `--pass` so you do not need to store Midea SmartHome credentials in `midea_bridge.config`:
+```bash
+./venv/bin/python midea_bridge.py -c /path/to/midea_bridge.config
+./venv/bin/python update_devices.py -c /path/to/midea_bridge.config
+
+# Supply email on CLI and enter password securely at prompt (omitted from shell history and ps):
+./venv/bin/python update_devices.py -u your_email@example.com
 ```bash
 ./venv/bin/python midea_bridge.py -c /path/to/midea_bridge.config
 ./venv/bin/python update_devices.py -c /path/to/midea_bridge.config
@@ -102,7 +109,7 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
   ```json
   {
     "status": "online",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "discover": "OFF",
     "capabilities": {
       "ac": true,
