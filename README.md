@@ -5,7 +5,7 @@ A lightweight, modular Python daemon that bridges Midea (and Midea OEM brands su
 ## Features
 - **Local LAN polling & control:** Uses `midea-local` over your local network for fast, reliable state updates and commands.
 - **Local-first credential caching:** Only logs into the Midea SmartHome cloud when a brand-new appliance (without cached `token`/`key` in `devices.json`) is discovered on your LAN - preventing mobile app session logouts and login alerts.
-- **Plugin architecture (`lib/devices/`):** Dynamically discovers and registers device handlers on startup, populating `capabilities` automatically on `<topic_prefix>/bridge`.
+- **Plugin architecture ([`lib/devices/`](lib/devices/README.md)):** Dynamically discovers and registers device handlers on startup, populating `capabilities` automatically on `<topic_prefix>/bridge`.
 - **Built-in periodic & on-demand discovery:** Automatically rescans on `discover_interval` (e.g., `7d`) with UDP retry/backoff, and supports on-demand discovery via `<topic_prefix>/bridge/discover/set` (`ON`).
 - **Compact Modified Base32 `unit_id`:** Encodes Midea's numeric appliance IDs into short 10-character Crockford-style IDs (`2-9`, `A-Z` excluding `I`, `L`, `O`, `0`, `1`).
 
@@ -148,7 +148,7 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
   - **`vacuum`:** `clean_mode/set`, `fan_level/set`, `water_level/set`
 
 ## Adding a New Device Plugin
-Drop a new `.py` file (or subpackage `lib/devices/<type>/__init__.py` with its own `README.md`) into `lib/devices/` containing a subclass of `BaseDeviceHandler` with `DEVICE_TYPE` and `RAW_TYPE` defined. Any method named `cmd_<subtopic>(self, dev, cmd)` automatically registers `<topic_prefix>/<type>/<unit_id>/<subtopic>/set` on startup.
+Add a `.py` file or subpackage into [`lib/devices/`](lib/devices/README.md) using a subclass of `BaseDeviceHandler`. Methods named `cmd_<subtopic>(self, dev, cmd)` automatically register topic paths on startup. See [`lib/devices/README.md`](lib/devices/README.md) and [`lib/README.md`](lib/README.md) for complete details.
 
 ## Tips
 
