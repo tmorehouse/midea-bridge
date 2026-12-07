@@ -97,9 +97,6 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
 
 # Supply email on CLI and enter password securely at prompt (omitted from shell history and ps):
 ./venv/bin/python update_devices.py -u your_email@example.com
-```bash
-./venv/bin/python midea_bridge.py -c /path/to/midea_bridge.config
-./venv/bin/python update_devices.py -c /path/to/midea_bridge.config
 ```
 
 ## MQTT Topics
