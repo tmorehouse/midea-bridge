@@ -1,0 +1,26 @@
+[mqtt]
+broker = 127.0.0.1
+port = 1883
+username = mqtt_user
+password = mqtt_password
+topic_prefix = midea
+
+[midea]
+# Midea SmartHome app account credentials (used only when discovering brand-new appliances)
+account = your_email@example.com
+password = your_smarthome_password
+# Days before an unseen device is purged from devices.json
+purge_days = 365
+# UDP LAN discovery retry count and initial backoff delay (seconds)
+discover_retries = 3
+discover_retry_delay = 5
+
+[bridge]
+# Optional custom path for devices.json (defaults to ./devices.json)
+# devices_file = /home/pi/midea-bridge/devices.json
+
+# Durations accept plain seconds (e.g. 30, 900) or unit suffixes: s, m, h, d, w
+# Set heartbeat_interval or discover_interval to 0 to disable
+poll_interval = 30
+heartbeat_interval = 900
+discover_interval = 7d

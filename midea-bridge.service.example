@@ -1,0 +1,15 @@
+[Unit]
+Description=Midea Local to MQTT Bridge
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/midea-bridge
+ExecStart=/home/pi/midea-bridge/venv/bin/python /home/pi/midea-bridge/midea_bridge.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

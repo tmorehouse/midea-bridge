@@ -1,0 +1,15 @@
+# Secrets and local device state
+midea_bridge.config
+devices.json
+
+# Virtual environment & Python cache
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Logs and local backups
+*.log
+*.old
+*.bak
+.DS_Store
