@@ -11,16 +11,18 @@ A lightweight, modular Python daemon that bridges Midea (and Midea OEM brands su
 
 ## Supported Appliance Plugins (`lib/devices/`)
 
-| Device Type | Raw Hex | Plugin & Documentation | Description |
-| :--- | :--- | :--- | :--- |
-| `dehum` | `0xA1` | [`lib/devices/dehum/`](lib/devices/dehum/README.md) | Dehumidifier |
-| `ac` | `0xAC` | [`lib/devices/ac/`](lib/devices/ac/README.md) | Air Conditioner / Mini-Split Heat Pump |
-| `fan` | `0xFA` | [`lib/devices/fan/`](lib/devices/fan/README.md) | Smart Fan |
-| `humidifier` | `0xFD` | [`lib/devices/humidifier/`](lib/devices/humidifier/README.md) | Humidifier |
-| `air_purifier` | `0xFC` | [`lib/devices/air_purifier/`](lib/devices/air_purifier/README.md) | Air Purifier |
-| `water_heater` | `0xE2` | [`lib/devices/water_heater/`](lib/devices/water_heater/README.md) | Electric Tank Water Heater |
-| `heat_pump_wh` | `0xCD` | [`lib/devices/heat_pump_wh/`](lib/devices/heat_pump_wh/README.md) | Heat Pump Water Heater |
-| `vacuum` | `0xB8` | [`lib/devices/vacuum/`](lib/devices/vacuum/README.md) | Robot Vacuum |
+| Device Type | Raw Hex | Plugin & Documentation | Status | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `dehum` | `0xA1` | [`lib/devices/dehum/`](lib/devices/dehum/README.md) | Tested | Dehumidifier |
+| `ac` | `0xAC` | [`lib/devices/ac/`](lib/devices/ac/README.md) | Untested | Air Conditioner / Mini-Split Heat Pump |
+| `fan` | `0xFA` | [`lib/devices/fan/`](lib/devices/fan/README.md) | Untested | Smart Fan |
+| `humidifier` | `0xFD` | [`lib/devices/humidifier/`](lib/devices/humidifier/README.md) | Untested | Humidifier |
+| `air_purifier` | `0xFC` | [`lib/devices/air_purifier/`](lib/devices/air_purifier/README.md) | Untested | Air Purifier |
+| `water_heater` | `0xE2` | [`lib/devices/water_heater/`](lib/devices/water_heater/README.md) | Untested | Electric Tank Water Heater |
+| `heat_pump_wh` | `0xCD` | [`lib/devices/heat_pump_wh/`](lib/devices/heat_pump_wh/README.md) | Untested | Heat Pump Water Heater |
+| `vacuum` | `0xB8` | [`lib/devices/vacuum/`](lib/devices/vacuum/README.md) | Untested | Robot Vacuum |
+
+> **Note:** Only `dehum` (`0xA1`) has been tested against live hardware so far. The remaining handlers were built from `midea-local` device definitions and are ready for real-world testing - pull requests and field reports are welcome.
 
 ## Installation
 
@@ -32,7 +34,7 @@ A lightweight, modular Python daemon that bridges Midea (and Midea OEM brands su
    ./venv/bin/pip install -r requirements.txt
    ```
 
-2. **Configure credentials & intervals:**
+2. **Configure credentials & intervals** *(see [Tips](#tips) regarding Midea SmartHome account sharing)*:
    ```bash
    cp midea_bridge.config.example midea_bridge.config
    chmod 600 midea_bridge.config
@@ -51,6 +53,41 @@ A lightweight, modular Python daemon that bridges Midea (and Midea OEM brands su
    sudo systemctl enable --now midea-bridge.service
    ```
 
+## Configuration
+
+All settings live in `midea_bridge.config` (copied from `midea_bridge.config.example`). Comments starting with `#` or `;` are supported both on their own line and inline.
+
+### `[mqtt]`
+
+| Option | Default | Description |
+| :--- | :--- | :--- |
+| `broker` | `127.0.0.1` | Hostname or IP address of your MQTT broker |
+| `port` | `1883` | MQTT broker port |
+| `username` | `""` | MQTT username (leave blank if broker allows anonymous access) |
+| `password` | `""` | MQTT password |
+| `topic_prefix` | `midea` | Base MQTT topic prefix for bridge and device topics |
+
+### `[midea]`
+
+| Option | Default | Description |
+| :--- | :--- | :--- |
+| `account` | *(required)* | Midea SmartHome account email (used only when discovering new devices without cached keys) |
+| `password` | *(required)* | Midea SmartHome account password |
+| `purge_days` | `365` | Days before an appliance not seen during discovery is removed from `devices.json` |
+| `discover_retries` | `3` | Number of UDP broadcast attempts when 0 supported appliances respond (`1` = no retries) |
+| `discover_retry_delay` | `5` | Initial retry delay in seconds (minimum `2`), doubling on each retry |
+
+### `[bridge]`
+
+| Option | Default | Description |
+| :--- | :--- | :--- |
+| `devices_file` | `./devices.json` | Path to the local device cache file |
+| `poll_interval` | `30` | How often to poll appliances over LAN (minimum `5s`; cannot be `0`) |
+| `heartbeat_interval` | `900` | Maximum interval between state publishes even if unchanged (`0` = publish on change only) |
+| `discover_interval` | `7d` | Automatic periodic LAN discovery interval (`0` = disable automatic scans) |
+
+**Duration format:** `poll_interval`, `heartbeat_interval`, and `discover_interval` accept plain integers as **seconds** (e.g., `30`, `900`) or an integer followed by a unit suffix: `s` (seconds), `m` (minutes), `h` (hours), `d` (days), or `w` (weeks).
+
 ## CLI Usage
 Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`):
 ```bash
@@ -65,6 +102,7 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
   ```json
   {
     "status": "online",
+    "version": "0.1.0",
     "discover": "OFF",
     "capabilities": {
       "ac": true,
@@ -107,6 +145,15 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
 
 ## Adding a New Device Plugin
 Drop a new `.py` file (or subpackage `lib/devices/<type>/__init__.py` with its own `README.md`) into `lib/devices/` containing a subclass of `BaseDeviceHandler` with `DEVICE_TYPE` and `RAW_TYPE` defined. Any method named `cmd_<subtopic>(self, dev, cmd)` automatically registers `<topic_prefix>/<type>/<unit_id>/<subtopic>/set` on startup.
+
+## Tips
+
+### Avoiding Midea SmartHome App Login Alerts
+- The Midea SmartHome mobile app only allows one active mobile/API session per account and will notify you (or log out your phone) whenever a new cloud login occurs.
+- Although this bridge caches device `token` and `key` values locally in `devices.json` so cloud login only happens when a brand-new appliance is discovered, the cleanest setup is to create a **second Midea SmartHome account** (using a separate email address) for the bridge and share your home/devices with that account in the SmartHome app.
+
+### Adding OEM Brands (MrCool, Danby, Frigidaire, Toshiba, Comfee, Carrier)
+- Many OEM Wi-Fi appliances use Midea Wi-Fi modules and protocols under the hood. Pair them directly inside the **Midea SmartHome** app rather than the OEM-branded app so they appear under your SmartHome account for automatic LAN key retrieval.
 
 ## Disclaimer
 This is an independent, community-developed project and is **not affiliated with, endorsed by, sponsored by, or associated with Midea Group** or any of its subsidiaries or OEM brands (including MrCool, Danby, Frigidaire, Toshiba, Comfee, or Carrier). All product and brand names are trademarks of their respective owners.

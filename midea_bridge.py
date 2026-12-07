@@ -6,7 +6,7 @@ import json
 import os
 import signal
 import time
-from lib.config import DEFAULT_CONFIG_FILE, get_devices_file, load_config, parse_duration
+from lib.config import DEFAULT_CONFIG_FILE, VERSION, get_devices_file, load_config, parse_duration
 from lib.device_discovery import async_sync_devices
 from lib.devices import CAPABILITIES, HANDLERS
 from midealocal.devices import device_selector
@@ -41,6 +41,7 @@ async def close_devices(device_map):
 def publish_bridge_info(client, status="online"):
     bridge_payload = {
         "status": status,
+        "version": VERSION,
         "discover": "ON" if discover_running else "OFF",
         "capabilities": dict(CAPABILITIES),
         "devices": [

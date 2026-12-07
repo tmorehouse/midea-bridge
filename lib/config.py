@@ -1,3 +1,5 @@
+VERSION = "0.1.0"
+
 import configparser
 import os
 import re
