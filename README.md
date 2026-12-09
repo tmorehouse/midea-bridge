@@ -28,8 +28,8 @@ A lightweight, modular Python daemon that bridges Midea (and Midea OEM brands su
 
 1. **Clone and create a virtual environment:**
    ```bash
-   git clone https://github.com/tmorehouse/midea-bridge.git
-   cd midea-bridge
+   git clone https://github.com/tmorehouse/midea-mqtt-bridge.git
+   cd midea-mqtt-bridge
    python3 -m venv venv
    ./venv/bin/pip install -r requirements.txt
    ```
@@ -106,7 +106,7 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
   ```json
   {
     "status": "online",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "discover": "OFF",
     "capabilities": {
       "ac": true,
