@@ -145,9 +145,6 @@ async def load_devices(client=None):
         if removed_topics:
             client.unsubscribe(removed_topics)
         subscribe_units(client)
-        await asyncio.sleep(5)
-        for unit_id in list(units.keys()):
-            await publish_unit(client, unit_id, force=True)
 
 
 async def publish_unit(client, unit_id, force=False):

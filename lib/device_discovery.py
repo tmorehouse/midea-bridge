@@ -75,7 +75,7 @@ async def run_sync(account, password, existing_units, retries=3, retry_delay=5):
     if not needs_cloud:
         return supported, names_by_id, keys_by_id
 
-    if not midea_account or not midea_password:
+    if not account or not password:
         raise RuntimeError("Midea SmartHome account and password are required to fetch keys for new appliances.")
 
     async with aiohttp.ClientSession() as session:

@@ -16,13 +16,13 @@ A lightweight, modular Python daemon that bridges Midea (and Midea OEM brands su
 | `dehum` | `0xA1` | [`lib/devices/dehum/`](lib/devices/dehum/README.md) | Tested | Dehumidifier |
 | `ac` | `0xAC` | [`lib/devices/ac/`](lib/devices/ac/README.md) | Untested | Air Conditioner / Mini-Split Heat Pump |
 | `fan` | `0xFA` | [`lib/devices/fan/`](lib/devices/fan/README.md) | Untested | Smart Fan |
-| `humidifier` | `0xFD` | [`lib/devices/humidifier/`](lib/devices/humidifier/README.md) | Untested | Humidifier |
+| `humidifier` | `0xFD` | [`lib/devices/humidifier/`](lib/devices/humidifier/README.md) | Tested | Humidifier |
 | `air_purifier` | `0xFC` | [`lib/devices/air_purifier/`](lib/devices/air_purifier/README.md) | Untested | Air Purifier |
 | `water_heater` | `0xE2` | [`lib/devices/water_heater/`](lib/devices/water_heater/README.md) | Untested | Electric Tank Water Heater |
 | `heat_pump_wh` | `0xCD` | [`lib/devices/heat_pump_wh/`](lib/devices/heat_pump_wh/README.md) | Untested | Heat Pump Water Heater |
 | `vacuum` | `0xB8` | [`lib/devices/vacuum/`](lib/devices/vacuum/README.md) | Untested | Robot Vacuum |
 
-> **Note:** Only `dehum` (`0xA1`) has been tested against live hardware so far. The remaining handlers were built from `midea-local` device definitions and are ready for real-world testing - pull requests and field reports are welcome.
+> **Note:** Only `dehum` (`0xA1`) and `humidifier` (`0xFD`) have been tested against live hardware so far. The remaining handlers were built from `midea-local` device definitions and are ready for real-world testing - pull requests and field reports are welcome.
 
 ## Installation
 
@@ -106,7 +106,7 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
   ```json
   {
     "status": "online",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "discover": "OFF",
     "capabilities": {
       "ac": true,
