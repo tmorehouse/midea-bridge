@@ -54,12 +54,12 @@
 | Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns humidifier on or off |
-| `mode/set` | `manual`, `auto`, `sleep` | Operating mode |
+| `mode/set` | `manual`, `auto`, `sleep` | Operating mode (on supported models) |
 | `fan/set` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Mist output / fan level (no effect when `mode` is `auto`) |
-| `target/set` | `20` - `80` (e.g., `50` or `50%`) | Clamped to `20` - `80` (1% increments) |
-| `display/set` | `bright`, `dim`, `off`, `ON`, `OFF` | `ON` maps to `bright`; `OFF` maps to `off` |
-| `sound/set` | `ON`, `OFF` | Enables or mutes panel button beeps |
+| `target/set` | `20` - `80` (e.g., `50` or `50%`) | Clamped to `20` - `80` (1% increments, on supported models) |
+| `display/set` | `bright`, `dim`, `off`, `ON`, `OFF` | `ON` maps to `bright`; `OFF` maps to `off` (on supported models) |
+| `sound/set` | `ON`, `OFF` | Enables or mutes panel button beeps (on supported models) |
 | `disinfect/set` | `ON`, `OFF` | Enables UV/disinfection mode (on supported models) |
 
 ## Model Notes
-- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Supports `power/set`, `mode/set`, `fan/set`, `target/set`, `display/set`, and `sound/set` over LAN (note: `fan/set` has no effect while `mode` is `auto`). This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `warm`, `timer`, and `light` are currently read-only and controlled via the Midea SmartHome app or front panel.
+- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Reports all state fields above (`operating_state`, `mode`, `fan_speed`, `warm`, `humidity`, `target`, `temperature`, `tank_empty`, `display`, `sound`, `timer`, and `light`) in real time, and supports `power/set` and `fan/set` over LAN (note: `fan/set` has no effect while `mode` is `auto`). This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `mode`, `target`, `warm`, `display`, `sound`, `timer`, and `light` are currently read-only on this model and controlled via the Midea SmartHome app or front panel.
