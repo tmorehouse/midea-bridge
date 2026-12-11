@@ -108,6 +108,11 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
     "status": "online",
     "version": "0.1.4",
     "discover": "OFF",
+    "settings": {
+      "poll_interval": 30,
+      "heartbeat_interval": 300,
+      "discover_interval": 604800
+    },
     "capabilities": {
       "ac": true,
       "air_purifier": true,

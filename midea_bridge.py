@@ -43,6 +43,11 @@ def publish_bridge_info(client, status="online"):
         "status": status,
         "version": VERSION,
         "discover": "ON" if discover_running else "OFF",
+        "settings": {
+            "poll_interval": poll_interval,
+            "heartbeat_interval": heartbeat_interval,
+            "discover_interval": discover_interval,
+        },
         "capabilities": dict(CAPABILITIES),
         "devices": [
             {
