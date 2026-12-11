@@ -120,7 +120,7 @@ class HumidifierDeviceHandler(BaseDeviceHandler):
             "display": disp_val,
             "sound": sound_val,
             "timer": int(attrs.get("timer", 0)),
-            "light": attrs.get("light", "off"),
+            "light": attrs.get("light", "none"),
             "disinfect": "ON" if attrs.get("disinfect") else "OFF",
         })
         return state

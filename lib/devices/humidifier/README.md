@@ -44,7 +44,7 @@
 | `display` | `ON`, `OFF` | Front panel LED display state |
 | `sound` | `ON`, `OFF` | Panel button beep state |
 | `timer` | `0` - `12` (hours) | Currently read-only auto-off timer (`0` when disabled) |
-| `light` | `off`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple` | Currently read-only ambient light state/color |
+| `light` | `none`, `off`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple` | Currently read-only ambient light state/color |
 | `disinfect` | `ON`, `OFF` | UV/disinfection state (on supported models) |
 
 ## Set Commands
