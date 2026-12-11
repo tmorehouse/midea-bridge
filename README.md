@@ -137,15 +137,9 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
 ### Device State & Commands
 - **State topic:** `<topic_prefix>/<type>/<unit_id>/state` *(retained JSON)*
 - **Command topics:** `<topic_prefix>/<type>/<unit_id>/<attribute>/set`
-  - **All devices:** `power/set` (`ON` / `OFF`)
-  - **`dehum`:** `turbo/set` (`ON`/`OFF`), `target/set` (`35` - `85`), `mode_manual/set` (`ON`), `mode_continuous/set` (`ON`/`OFF`), `mode_auto/set` (`ON`/`OFF`)
-  - **`ac`:** `mode/set` (`auto`/`cool`/`dry`/`heat`/`fan_only`/`off`), `target/set` (`16.0` - `30.0`), `fan/set` (`auto`/`silent`/`low`/`medium`/`high`/`turbo`), `swing_v/set`, `swing_h/set`, `eco/set`, `boost/set`
-  - **`fan`:** `mode/set`, `fan/set`, `oscillate/set`, `child_lock/set`, `display/set`, `humidify/set`, `anion/set`
-  - **`humidifier`:** `mode/set`, `fan/set`, `target/set` (`35` - `85`), `display/set`, `disinfect/set`
-  - **`air_purifier`:** `mode/set`, `fan/set`, `anion/set`, `standby/set`, `child_lock/set`, `display/set`
-  - **`water_heater`:** `target/set` (`30` - `75`), `variable_heating/set`, `whole_tank_heating/set`, `sterilization/set`, `eplus/set`, `sleep/set`
-  - **`heat_pump_wh`:** `mode/set`, `target/set` (`35` - `65`), `sterilize/set`, `disinfect/set`, `vacation_mode/set`
-  - **`vacuum`:** `clean_mode/set`, `fan_level/set`, `water_level/set`
+- **All devices:** `power/set` (`ON` / `OFF`)
+
+See each device plugin's `README.md` in the [Supported Device Types](#supported-device-types) table above for exact state fields, allowed command values, and model-specific notes.
 
 ## Adding a New Device Plugin
 Add a `.py` file or subpackage into [`lib/devices/`](lib/devices/README.md) using a subclass of `BaseDeviceHandler`. Methods named `cmd_<subtopic>(self, dev, cmd)` automatically register topic paths on startup. See [`lib/devices/README.md`](lib/devices/README.md) and [`lib/README.md`](lib/README.md) for complete details.
