@@ -233,6 +233,13 @@ async def handle_command(client, topic, cmd):
                 handler = unit["handler"]
                 base_topic = unit["base_topic"]
                 try:
+                    await dev.refresh_status()
+                except (asyncio.TimeoutError, SocketException, ConnectionResetError, OSError):
+                    try:
+                        await dev.connect()
+                    except Exception:
+                        pass
+                try:
                     await handler.apply_command(dev, topic, base_topic, cmd)
                 except (asyncio.TimeoutError, SocketException, ConnectionResetError, OSError):
                     try:

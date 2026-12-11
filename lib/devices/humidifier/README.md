@@ -40,7 +40,7 @@
 | `fan_speed` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Active mist/fan level (`off` when idle or powered off) |
 | `warm` | `ON`, `OFF` | Read-only warm mist heating state |
 | `humidity` | Integer (`%`) | Current ambient relative humidity |
-| `target` | `20` - `80` (`%`) | Target humidity setpoint |
+| `target` | `20` - `80` (`%`) | Target humidity setpoint (retains last `auto` setpoint when in `manual` mode) |
 | `temperature` | Float (`°C`) | Current ambient temperature |
 | `tank_empty` | `ON`, `OFF` | `ON` when water tank needs refilling |
 | `display` | `ON`, `OFF` | Front panel LED display state |
