@@ -49,7 +49,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns humidifier on or off |
 | `mode/set` | `manual`, `auto`, `sleep` | Operating mode (on supported models) |

@@ -29,7 +29,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns unit on or off |
 | `turbo/set` | `ON`, `OFF` | Sets fan speed to `high` (`ON`) or `low` (`OFF`) |

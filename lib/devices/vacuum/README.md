@@ -27,7 +27,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | `ON` starts `auto` cleaning; `OFF` sets `clean_mode` to `none` |
 | `clean_mode/set` | `auto`, `arc`, `edge`, `random`, `area`, `emphases`, `screw`, `bed`, `wide_screw`, `zone_index`, `zone_rect`, `path`, `none` | Cleaning pattern / mode |

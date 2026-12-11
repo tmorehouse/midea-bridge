@@ -30,7 +30,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns purifier on or off |
 | `mode/set` | `standby`, `auto`, `manual`, `sleep`, `fast`, `smoke` | Operating mode |

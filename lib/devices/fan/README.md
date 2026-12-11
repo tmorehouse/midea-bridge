@@ -27,7 +27,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns fan on or off |
 | `mode/set` | `normal`, `natural`, `sleep`, `comfort`, `silent` | Operating breeze profile |

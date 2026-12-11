@@ -31,7 +31,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns unit on or off |
 | `mode/set` | `auto`, `cool`, `dry`, `heat`, `fan_only`, `off` | Powers on automatically for active modes; `off` powers off |

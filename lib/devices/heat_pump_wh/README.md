@@ -29,7 +29,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns heat pump water heater on or off |
 | `mode/set` | `energy_save`, `standard`, `dual`, `smart`, `vacation`, `hybrid`, `e_heater`, `heat_pump`, `boost`, `silent` | Available modes depend on model |

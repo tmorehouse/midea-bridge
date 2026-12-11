@@ -30,7 +30,7 @@
 
 ## Set Commands
 
-| Command Topic Suffix | Allowed Values | Notes |
+| Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns water heater on or off |
 | `target/set` | `30.0` - `75.0` | Target water temperature in °C |
