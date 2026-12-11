@@ -43,8 +43,8 @@
 | `tank_empty` | `ON`, `OFF` | `ON` when water tank needs refilling |
 | `display` | `ON`, `OFF` | Front panel LED display state |
 | `sound` | `ON`, `OFF` | Panel button beep state |
-| `timer` | `0` - `12` (hours) | Read-only auto-off timer (`0` when disabled) |
-| `light` | `off`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple` | Read-only ambient light state/color |
+| `timer` | `0` - `12` (hours) | Currently read-only auto-off timer (`0` when disabled) |
+| `light` | `off`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple` | Currently read-only ambient light state/color |
 | `disinfect` | `ON`, `OFF` | UV/disinfection state (on supported models) |
 
 ## Set Commands
@@ -60,4 +60,4 @@
 | `disinfect/set` | `ON`, `OFF` | Enables UV/disinfection mode (on supported models) |
 
 ## Model Notes
-- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Supports `power/set`, `mode/set`, `fan/set`, `target/set`, `display/set`, and `sound/set` over LAN. This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `timer` and `light` are read-only and controlled via the Midea SmartHome app or front panel.
+- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Supports `power/set`, `mode/set`, `fan/set`, `target/set`, `display/set`, and `sound/set` over LAN. This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `timer` and `light` are currently read-only and controlled via the Midea SmartHome app or front panel.
