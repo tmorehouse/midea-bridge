@@ -3,7 +3,7 @@
 A lightweight, modular Python daemon that bridges Midea (and Midea OEM brands such as MrCool, Danby, Frigidaire, Toshiba, Comfee, and Carrier) local LAN appliances to an MQTT broker - with **zero cloud dependency during normal operation**.
 
 ## Features
-- **Local LAN polling & control:** Uses `midea-local` over your local network for fast, reliable state updates and commands.
+- **Local LAN polling & control:** Uses [`midea-local`](https://github.com/midea-lan/midea-local) over your local network for fast, reliable state updates and commands.
 - **Local-first credential caching:** Only logs into the Midea SmartHome cloud when a brand-new appliance (without cached `token`/`key` in `devices.json`) is discovered on your LAN - preventing mobile app session logouts and login alerts.
 - **Plugin architecture ([`lib/devices/`](lib/devices/README.md)):** Dynamically discovers and registers device handlers on startup, populating `capabilities` automatically on `<topic_prefix>/bridge`.
 - **Built-in periodic & on-demand discovery:** Automatically rescans on `discover_interval` (e.g., `7d`) with UDP retry/backoff, and supports on-demand discovery via `<topic_prefix>/bridge/discover/set` (`ON`).
