@@ -35,7 +35,7 @@
 | :--- | :--- | :--- |
 | `power` | `ON`, `OFF` | Power state |
 | `operating_state` | `off`, `idle`, `humidifying` | Read-only activity state (`humidifying` when actively misting, `idle` when target is reached in `auto` mode, `off` when powered off) |
-| `mode` | `manual`, `auto`, `sleep` (or legacy modes) | Operating mode |
+| `mode` | `manual`, `auto`, `sleep` | Operating mode |
 | `fan_speed` | `lowest`, `low`, `medium`, `high`, `auto`, `off`, `""` | Active mist/fan level (`""` when idle in `auto` mode) |
 | `humidity` | Integer (`%`) | Current ambient relative humidity |
 | `target` | `20` - `80` (`%`) | Target humidity setpoint |
@@ -52,7 +52,7 @@
 | Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns humidifier on or off |
-| `mode/set` | `manual`, `auto`, `sleep` | Operating mode (on supported models) |
+| `mode/set` | `manual`, `auto`, `sleep` | Operating mode |
 | `fan/set` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Mist output / fan level |
 | `target/set` | `20` - `80` (e.g., `50` or `50%`) | Clamped to `20` - `80` (1% increments) |
 | `display/set` | `bright`, `dim`, `off`, `ON`, `OFF` | `ON` maps to `bright`; `OFF` maps to `off` |
@@ -60,4 +60,4 @@
 | `disinfect/set` | `ON`, `OFF` | Enables UV/disinfection mode (on supported models) |
 
 ## Model Notes
-- **Midea `MSU16UW6SW` (model `20200012`, protocol v2):** Reports all state fields above (`operating_state`, `mode`, `fan_speed`, `humidity`, `target`, `temperature`, `tank_empty`, `display`, `sound`, `timer`, and `light`) in real time, and supports `power/set`, `fan/set`, and `display/set` over LAN (`0x48`). Switching modes (`manual`/`auto`/`sleep`), adjusting `target`, toggling `sound`, or changing `timer`/`light` on this model uses a newer sub-protocol and is controlled via the Midea SmartHome app or front panel.
+- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Supports `power/set`, `mode/set`, `fan/set`, `target/set`, `display/set`, and `sound/set` over LAN. This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `timer` and `light` are read-only and controlled via the Midea SmartHome app or front panel.
