@@ -53,7 +53,7 @@
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns humidifier on or off |
 | `mode/set` | `manual`, `auto`, `sleep` | Operating mode |
-| `fan/set` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Mist output / fan level |
+| `fan/set` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Mist output / fan level (no effect when `mode` is `auto`) |
 | `target/set` | `20` - `80` (e.g., `50` or `50%`) | Clamped to `20` - `80` (1% increments) |
 | `display/set` | `bright`, `dim`, `off`, `ON`, `OFF` | `ON` maps to `bright`; `OFF` maps to `off` |
 | `sound/set` | `ON`, `OFF` | Enables or mutes panel button beeps |

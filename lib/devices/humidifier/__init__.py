@@ -86,7 +86,7 @@ class HumidifierDeviceHandler(BaseDeviceHandler):
             return None
         cur_temp = attrs.get("current_temperature")
         tank_val = attrs.get("tank")
-        fan_str = str(attrs.get("fan_speed") or "").strip().lower()
+        fan_str = str(attrs.get("fan_speed") or "off").strip().lower() or "off"
         power_on = bool(attrs.get("power"))
         if "v2_operating_state" in attrs:
             op_state = attrs["v2_operating_state"]
