@@ -139,7 +139,7 @@ Both entrypoints accept `-c` / `--config` (defaulting to `./midea_bridge.config`
 - **Command topics:** `<topic_prefix>/<type>/<unit_id>/<attribute>/set`
 - **All devices:** `power/set` (`ON` / `OFF`)
 
-See each device plugin's `README.md` in the [Supported Device Types](#supported-device-types) table above for exact state fields, allowed command values, and model-specific notes.
+See each device plugin's `README.md` in the [Supported Appliance Plugins](#supported-appliance-plugins-libdevices) table above for exact state fields, allowed command values, and model-specific notes.
 
 ## Adding a New Device Plugin
 Add a `.py` file or subpackage into [`lib/devices/`](lib/devices/README.md) using a subclass of `BaseDeviceHandler`. Methods named `cmd_<subtopic>(self, dev, cmd)` automatically register topic paths on startup. See [`lib/devices/README.md`](lib/devices/README.md) and [`lib/README.md`](lib/README.md) for complete details.
