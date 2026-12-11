@@ -18,6 +18,7 @@ last_mtime = 0
 config_file = DEFAULT_CONFIG_FILE
 devices_file = None
 topic_prefix = None
+poll_interval = 30
 heartbeat_interval = 900
 discover_interval = 604800
 last_discover_at = 0.0
@@ -264,7 +265,7 @@ def loop_exception_handler(loop, context):
 
 
 async def async_main():
-    global devices_file, topic_prefix, heartbeat_interval, discover_interval, last_discover_at, main_loop, stop_event
+    global devices_file, topic_prefix, poll_interval, heartbeat_interval, discover_interval, last_discover_at, main_loop, stop_event
 
     main_loop = asyncio.get_running_loop()
     main_loop.set_exception_handler(loop_exception_handler)
