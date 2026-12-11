@@ -165,6 +165,7 @@ async def publish_unit(client, unit_id, force=False):
             except (asyncio.TimeoutError, SocketException, ConnectionResetError, OSError):
                 try:
                     await dev.connect()
+                    await dev.refresh_status()
                 except Exception:
                     pass
 

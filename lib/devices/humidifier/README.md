@@ -16,6 +16,7 @@
   "operating_state": "humidifying",
   "mode": "auto",
   "fan_speed": "medium",
+  "warm": "OFF",
   "humidity": 47,
   "target": 55,
   "temperature": 21.0,
@@ -37,6 +38,7 @@
 | `operating_state` | `off`, `idle`, `humidifying` | Read-only activity state (`humidifying` when actively misting, `idle` when target is reached in `auto` mode, `off` when powered off) |
 | `mode` | `manual`, `auto`, `sleep` | Operating mode |
 | `fan_speed` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Active mist/fan level (`off` when idle or powered off) |
+| `warm` | `ON`, `OFF` | Read-only warm mist heating state |
 | `humidity` | Integer (`%`) | Current ambient relative humidity |
 | `target` | `20` - `80` (`%`) | Target humidity setpoint |
 | `temperature` | Float (`°C`) | Current ambient temperature |
@@ -60,4 +62,4 @@
 | `disinfect/set` | `ON`, `OFF` | Enables UV/disinfection mode (on supported models) |
 
 ## Model Notes
-- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Supports `power/set`, `mode/set`, `fan/set`, `target/set`, `display/set`, and `sound/set` over LAN (note: `fan/set` has no effect while `mode` is `auto`). This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `timer` and `light` are currently read-only and controlled via the Midea SmartHome app or front panel.
+- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Supports `power/set`, `mode/set`, `fan/set`, `target/set`, `display/set`, and `sound/set` over LAN (note: `fan/set` has no effect while `mode` is `auto`). This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `warm`, `timer`, and `light` are currently read-only and controlled via the Midea SmartHome app or front panel.

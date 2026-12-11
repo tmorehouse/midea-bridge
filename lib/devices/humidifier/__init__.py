@@ -60,11 +60,11 @@ class HumidifierDeviceHandler(BaseDeviceHandler):
                         else:
                             extra["v2_operating_state"] = "idle"
                     if len(body) > 19:
-                        disp_on = (body[19] & 0x80) != 0
-                        extra["v2_display"] = "ON" if disp_on else "OFF"
+                        extra["v2_sound"] = "ON" if (body[19] & 0x80) != 0 else "OFF"
                     if len(body) > 42:
-                        sound_on = body[42] == 0x80
-                        extra["v2_sound"] = "ON" if sound_on else "OFF"
+                        extra["warm"] = "ON" if body[42] == 0x80 else "OFF"
+                    if len(body) > 43:
+                        extra["v2_display"] = "ON" if body[43] == 0x02 else "OFF"
                     if len(body) > 5:
                         t_byte = body[5]
                         extra["timer"] = (t_byte & 0x7F) if (t_byte & 0x80) else 0
@@ -113,6 +113,7 @@ class HumidifierDeviceHandler(BaseDeviceHandler):
             "operating_state": op_state,
             "mode": str(attrs.get("mode") or "").strip().lower(),
             "fan_speed": fan_str,
+            "warm": attrs.get("warm", "OFF"),
             "humidity": int(cur_hum) if cur_hum is not None else "",
             "target": int(target_hum) if target_hum is not None else "",
             "temperature": round(float(cur_temp), 1) if cur_temp is not None else "",
