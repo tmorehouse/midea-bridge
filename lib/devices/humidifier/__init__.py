@@ -126,6 +126,12 @@ class HumidifierDeviceHandler(BaseDeviceHandler):
         })
         return state
 
+    async def cmd_power(self, dev, cmd):
+        want_on = cmd.strip().upper() == "ON"
+        if want_on and bool(dev.attributes.get("power")):
+            return
+        await self._set_attr(dev, "power", want_on)
+
     async def cmd_mode(self, dev, cmd):
         self._ensure_v2_support(dev)
         mode_val = cmd.strip().lower()
