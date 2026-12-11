@@ -52,7 +52,7 @@
 | Command Topic Suffix | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `power/set` | `ON`, `OFF` | Turns humidifier on or off |
-| `mode/set` | `manual`, `auto`, `continuous`, `living_room`, `bed_room`, `kitchen`, `sleep` | Available modes vary by model |
+| `mode/set` | `manual`, `auto`, `sleep` | Operating mode (on supported models) |
 | `fan/set` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Mist output / fan level |
 | `target/set` | `20` - `80` (e.g., `50` or `50%`) | Clamped to `20` - `80` (1% increments) |
 | `display/set` | `bright`, `dim`, `off`, `ON`, `OFF` | `ON` maps to `bright`; `OFF` maps to `off` |
