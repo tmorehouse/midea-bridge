@@ -45,7 +45,7 @@
 | `tank_empty` | `ON`, `OFF` | `ON` when water tank needs refilling |
 | `display` | `ON`, `OFF` | Front panel LED display state |
 | `sound` | `ON`, `OFF` | Panel button beep state |
-| `timer` | `0` - `12` (hours) | Currently read-only auto-off timer (`0` when disabled) |
+| `timer` | `0` - `720` (minutes) | Currently read-only auto-off timer remaining minutes (`0` when disabled) |
 | `light` | `none`, `off`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple` | Currently read-only ambient light state/color (`none` on models without light) |
 | `disinfect` | `ON`, `OFF` | UV/disinfection state (on supported models) |
 
@@ -53,13 +53,13 @@
 
 | Command | Allowed Values | Notes |
 | :--- | :--- | :--- |
-| `power/set` | `ON`, `OFF` | Turns humidifier on or off |
-| `mode/set` | `manual`, `auto`, `sleep` | Operating mode (on supported models) |
-| `fan/set` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Mist output / fan level (no effect when `mode` is `auto`) |
-| `target/set` | `20` - `80` (e.g., `50` or `50%`) | Clamped to `20` - `80` (1% increments, on supported models) |
-| `display/set` | `bright`, `dim`, `off`, `ON`, `OFF` | `ON` maps to `bright`; `OFF` maps to `off` (on supported models) |
-| `sound/set` | `ON`, `OFF` | Enables or mutes panel button beeps (on supported models) |
+| `power/set` | `ON`, `OFF` | Turns humidifier on or off while preserving active `mode` |
+| `mode/set` | `manual`, `auto`, `sleep` | Operating mode |
+| `fan/set` | `lowest`, `low`, `medium`, `high`, `auto`, `off` | Mist output / fan level (only applies in `manual` mode) |
+| `target/set` | `20` - `80` (e.g., `50` or `50%`) | Clamped to `20` - `80` (1% increments) |
+| `display/set` | `bright`, `dim`, `off`, `ON`, `OFF` | `ON`/`bright`/`dim` turns LED display on; `OFF`/`off` turns it off |
+| `sound/set` | `ON`, `OFF` | Enables or mutes panel button beeps |
 | `disinfect/set` | `ON`, `OFF` | Enables UV/disinfection mode (on supported models) |
 
 ## Model Notes
-- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Reports all state fields above (`operating_state`, `mode`, `fan_speed`, `warm`, `humidity`, `target`, `temperature`, `tank_empty`, `display`, `sound`, `timer`, and `light`) in real time, and supports `power/set` and `fan/set` over LAN (note: `fan/set` has no effect while `mode` is `auto`). This model does not have a UV/disinfection feature (`disinfect` stays `OFF`). `mode`, `target`, `warm`, `display`, `sound`, `timer`, and `light` are currently read-only on this model and controlled via the Midea SmartHome app or front panel (sending legacy `0x48` commands—including `power/set` `OFF`/`ON` from off or unsupported setters like `target/set`—will switch the unit from `auto` to `manual` mode; redundant `power/set` `ON` commands are ignored when already powered on).
+- **Midea `SCK-3A60W` (`MSU16UW6SW`, model `20200012`, protocol v2):** Supports `power/set`, `mode/set`, `fan/set`, `target/set`, `display/set`, and `sound/set` over LAN via the 27-byte `0x48` protocol v2 control frame while preserving active operating mode across `power/set` `OFF`/`ON` cycles. `warm`, `timer`, and `light` are currently read-only (`warm` and `light` are controlled via the Midea SmartHome app or front panel), and this model does not have a UV/disinfection feature (`disinfect` stays `OFF`).
