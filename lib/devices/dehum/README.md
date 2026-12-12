@@ -34,6 +34,7 @@
 | `power/set` | `ON`, `OFF` | Turns unit on or off |
 | `turbo/set` | `ON`, `OFF` | Sets fan speed to `high` (`ON`) or `low` (`OFF`) |
 | `target/set` | `35` - `85` (e.g., `50` or `50%`) | Clamped to `35` - `85` and rounded to nearest `5` |
+| `mode/set` | `manual`, `continuous`, `auto` | Sets operating mode directly |
 | `mode_manual/set` | `ON` | Switches operating mode to `manual` |
 | `mode_continuous/set` | `ON`, `OFF` | `ON` sets `continuous`; `OFF` returns to `manual` |
 | `mode_auto/set` | `ON`, `OFF` | `ON` sets `auto`; `OFF` returns to `manual` |

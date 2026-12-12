@@ -53,6 +53,11 @@ class DehumHandler(BaseDeviceHandler):
         if target_val is not None:
             await self._set_attr(dev, "target_humidity", target_val)
 
+    async def cmd_mode(self, dev, cmd):
+        mode_val = cmd.strip().lower()
+        if mode_val in ("manual", "continuous", "auto"):
+            await self._set_attr(dev, "mode", mode_val)
+
     async def cmd_mode_manual(self, dev, cmd):
         await self._set_attr(dev, "mode", "manual")
 
